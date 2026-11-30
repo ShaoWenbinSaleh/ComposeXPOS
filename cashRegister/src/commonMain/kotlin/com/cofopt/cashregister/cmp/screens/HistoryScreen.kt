@@ -31,6 +31,7 @@ import com.cofopt.cashregister.cmp.utils.formatOrderTime
 import com.cofopt.cashregister.cmp.utils.nowMillis
 import com.cofopt.cashregister.cmp.utils.startOfTodayMillis
 import com.cofopt.cashregister.network.OrderPayload
+import com.cofopt.cashregister.network.storageTimestampMillis
 import com.cofopt.cashregister.utils.tr
 
 private enum class HistoryRange {
@@ -61,8 +62,8 @@ fun HistoryScreen() {
             HistoryRange.ALL -> Long.MIN_VALUE
         }
         base
-            .filter { it.createdAtMillis >= cutoff }
-            .sortedByDescending { it.createdAtMillis }
+            .filter { it.storageTimestampMillis() >= cutoff }
+            .sortedByDescending { it.storageTimestampMillis() }
     }
 
     Surface(
@@ -141,7 +142,7 @@ fun HistoryScreen() {
                     items(filteredOrders, key = { it.orderId }) { o ->
                         HistoryOrderRow(
                             order = o,
-                            timeLabel = formatOrderTime(o.createdAtMillis),
+                            timeLabel = formatOrderTime(o.storageTimestampMillis()),
                             onShowDetails = { selectedForDetails = o },
                             onPrintReceipt = { CashRegisterPlatform.printReceipt(o) },
                             onPrintOrder = { CashRegisterPlatform.printOrder(o) },

@@ -46,21 +46,14 @@ private const val SPECIAL_VAL_SAUCE_KETCHUP = "ketchup"
 private const val SPECIAL_VAL_DRINK_1 = "drink1"
 
 internal fun buildDefaultSelectionsForItem(item: MenuItem): Map<String, String> {
-    val base = if (item.customizations.isNotEmpty()) {
-        item.customizations.associate { option ->
-            option.id to option.choices.first().id
+    return buildMap {
+        for (option in item.customizations) {
+            option.choices.firstOrNull()?.let { put(option.id, it.id) }
         }
-    } else {
-        emptyMap()
-    }
-
-    val extra = buildMap {
         if (item.chooseVegan) put(SPECIAL_OPT_VEGAN, SPECIAL_VAL_VEGAN_MEAT)
         if (item.chooseSource) put(SPECIAL_OPT_SAUCE, SPECIAL_VAL_SAUCE_KETCHUP)
         if (item.chooseDrink) put(SPECIAL_OPT_DRINK, SPECIAL_VAL_DRINK_1)
     }
-
-    return base + extra
 }
 
 @Composable

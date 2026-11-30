@@ -43,6 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.cofopt.cashregister.cmp.platform.CashRegisterPlatform
 import com.cofopt.cashregister.cmp.utils.formatMoney
+import com.cofopt.cashregister.cmp.utils.parseDishPrice
 import com.cofopt.cashregister.menu.DishState
 import com.cofopt.cashregister.utils.LocalLanguage
 import com.cofopt.cashregister.utils.localizedName
@@ -277,6 +278,11 @@ fun MenuManagementScreen() {
         var containsMolluscs by remember(original.id) { mutableStateOf(original.containsMolluscs) }
         var containsSulphites by remember(original.id) { mutableStateOf(original.containsSulphites) }
 
+        val normalizedId = id.trim()
+        val duplicateId = original.id.isBlank() && dishes.any { it.id == normalizedId }
+        val price = parseDishPrice(priceText)
+        val discount = if (discountedText.isBlank()) price else parseDishPrice(discountedText)
+
         AlertDialog(
             onDismissRequest = { editingDish = null },
             title = { Text(tr("Edit Menu", "编辑菜单", "Menu bewerken", ja = "メニュー編集", tr = "Menüyü düzenle")) },
@@ -289,6 +295,7 @@ fun MenuManagementScreen() {
                         value = id,
                         onValueChange = { if (original.id.isBlank()) id = it },
                         enabled = original.id.isBlank(),
+                        isError = duplicateId,
                         label = { Text("ID") },
                         modifier = Modifier.fillMaxWidth()
                     )
@@ -383,10 +390,7 @@ fun MenuManagementScreen() {
             confirmButton = {
                 Button(
                     onClick = {
-                        val normalizedId = id.trim()
-                        val p = priceText.toDoubleOrNull() ?: return@Button
-                        val d = discountedText.toDoubleOrNull() ?: p
-                        if (normalizedId.isBlank()) return@Button
+                        if (price == null || discount == null) return@Button
 
                         val updated = original.copy(
                             id = normalizedId,
@@ -396,8 +400,8 @@ fun MenuManagementScreen() {
                             nameNl = nameNl,
                             nameJa = nameJa,
                             nameTr = nameTr,
-                            priceEur = p,
-                            discountedPrice = d,
+                            priceEur = price,
+                            discountedPrice = discount,
                             soldOut = soldOut,
                             kitchenPrint = kitchenPrint,
                             containsEggs = containsEggs,
@@ -417,12 +421,10 @@ fun MenuManagementScreen() {
                             imageBase64 = imageBase64.ifBlank { null }
                         )
 
-                        if (original.id.isNotBlank() && original.id != normalizedId) {
-                            CashRegisterPlatform.deleteDish(original.id)
-                        }
                         CashRegisterPlatform.upsertDish(updated)
                         editingDish = null
-                    }
+                    },
+                    enabled = normalizedId.isNotEmpty() && !duplicateId && price != null && discount != null
                 ) {
                     Text(tr("Save", "保存", "Opslaan", ja = "保存", tr = "Kaydet"))
                 }

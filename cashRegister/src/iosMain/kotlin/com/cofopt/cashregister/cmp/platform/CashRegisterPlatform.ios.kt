@@ -6,6 +6,7 @@ import com.cofopt.cashregister.menu.DishState
 import com.cofopt.cashregister.menu.MenuSeed
 import com.cofopt.cashregister.network.OrderItemPayload
 import com.cofopt.cashregister.network.OrderPayload
+import com.cofopt.cashregister.network.storageTimestampMillis
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
@@ -145,8 +146,8 @@ actual object CashRegisterPlatform {
     private fun refreshSplitStates() {
         val now = nowMillis()
         val todayStart = startOfTodayMillis(now)
-        val all = allOrdersState.value.sortedByDescending { it.createdAtMillis }
-        todayOrdersState.value = all.filter { it.createdAtMillis >= todayStart }
-        archivedOrdersState.value = all.filter { it.createdAtMillis < todayStart }
+        val all = allOrdersState.value.sortedByDescending { it.storageTimestampMillis() }
+        todayOrdersState.value = all.filter { it.storageTimestampMillis() >= todayStart }
+        archivedOrdersState.value = all.filter { it.storageTimestampMillis() < todayStart }
     }
 }

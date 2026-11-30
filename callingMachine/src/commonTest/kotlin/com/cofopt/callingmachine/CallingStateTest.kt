@@ -5,6 +5,32 @@ import kotlin.test.assertEquals
 
 class CallingStateTest {
     @Test
+    fun listenerCanUnsubscribeDuringAnAlert() {
+        val received = mutableListOf<Int>()
+        fun listener(removeOnAlert: Boolean) = object : CallingState.Listener {
+            override fun onSnapshot(preparing: List<Int>, ready: List<Int>, preparingLabel: String, readyLabel: String) {}
+
+            override fun onAlertNumber(number: Int) {
+                received.add(number)
+                if (removeOnAlert) CallingState.removeListener(this)
+            }
+        }
+
+        val first = listener(true)
+        val second = listener(false)
+        CallingState.addListener(first)
+        CallingState.addListener(second)
+        try {
+            CallingState.alertNumber(42)
+            CallingState.alertNumber(43)
+            assertEquals(listOf(42, 42, 43), received)
+        } finally {
+            CallingState.removeListener(first)
+            CallingState.removeListener(second)
+        }
+    }
+
+    @Test
     fun currentSnapshotContainsStateNeededByLateViewer() {
         CallingState.updateLanguages("nl", "ja")
         CallingState.updateSnapshot(preparing = listOf(12, 14), ready = listOf(9))

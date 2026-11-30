@@ -11,3 +11,6 @@ fun formatMoney(value: Double): String {
     val sign = if (scaled < 0) "-" else ""
     return "$sign$integerPart.$fractionPart"
 }
+
+internal fun parseDishPrice(text: String): Double? =
+    text.toDoubleOrNull()?.takeIf { it.isFinite() && it >= 0.0 }

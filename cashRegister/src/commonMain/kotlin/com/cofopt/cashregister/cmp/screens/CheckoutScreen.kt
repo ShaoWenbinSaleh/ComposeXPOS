@@ -51,6 +51,7 @@ import com.cofopt.cashregister.cmp.components.OrderDetailDialog
 import com.cofopt.cashregister.cmp.platform.CashRegisterPlatform
 import com.cofopt.cashregister.cmp.utils.formatMoney
 import com.cofopt.cashregister.cmp.utils.nowMillis
+import com.cofopt.cashregister.cmp.utils.parseDishPrice
 import com.cofopt.cashregister.menu.DishState
 import com.cofopt.cashregister.network.CustomizationPrintLinePayload
 import com.cofopt.cashregister.network.OrderItemPayload
@@ -202,8 +203,8 @@ fun CheckoutScreen() {
             mutableStateOf(editingDish.soldOut)
         }
 
-        val priceValue = priceText.toDoubleOrNull()
-        val discountedValue = discountedText.toDoubleOrNull()
+        val priceValue = parseDishPrice(priceText)
+        val discountedValue = parseDishPrice(discountedText)
         val canSave = priceValue != null && discountedValue != null
 
         AlertDialog(
@@ -241,11 +242,9 @@ fun CheckoutScreen() {
             confirmButton = {
                 TextButton(
                     onClick = {
-                        val p = priceText.toDoubleOrNull()
-                        val d = discountedText.toDoubleOrNull()
-                        if (p != null && d != null) {
-                            CashRegisterPlatform.updateDishPrice(editingDish.id, p)
-                            CashRegisterPlatform.updateDishDiscountedPrice(editingDish.id, d)
+                        if (priceValue != null && discountedValue != null) {
+                            CashRegisterPlatform.updateDishPrice(editingDish.id, priceValue)
+                            CashRegisterPlatform.updateDishDiscountedPrice(editingDish.id, discountedValue)
                             CashRegisterPlatform.updateDishSoldOut(editingDish.id, soldOut)
                             editingDishId = null
                         }

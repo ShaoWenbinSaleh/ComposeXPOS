@@ -1,6 +1,8 @@
 package com.cofopt.callingmachine
 
 import kotlin.time.TimeSource
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
 
 object CallingState {
     interface Listener {
@@ -23,7 +25,7 @@ object CallingState {
     private var displayLanguage: CallingLanguage = CallingLanguage.ZH
     private var voiceLanguage: CallingLanguage = CallingLanguage.ZH
 
-    private val listeners = LinkedHashSet<Listener>()
+    private val listeners = MutableStateFlow(emptySet<Listener>())
 
     private val appStart = TimeSource.Monotonic.markNow()
 
@@ -38,7 +40,7 @@ object CallingState {
         pruneExpiredPreparingNumbers()
         val preparingLabel = displayLanguage.preparingLabel
         val readyLabel = displayLanguage.readyLabel
-        for (listener in listeners) {
+        for (listener in listeners.value) {
             try {
                 listener.onSnapshot(preparing, ready, preparingLabel, readyLabel)
             } catch (_: Throwable) {
@@ -47,7 +49,7 @@ object CallingState {
     }
 
     fun addListener(listener: Listener) {
-        listeners.add(listener)
+        listeners.update { it + listener }
         pruneExpiredPreparingNumbers()
         try {
             listener.onSnapshot(preparing, ready, displayLanguage.preparingLabel, displayLanguage.readyLabel)
@@ -60,7 +62,7 @@ object CallingState {
     }
 
     fun removeListener(listener: Listener) {
-        listeners.remove(listener)
+        listeners.update { it - listener }
     }
 
     fun updateSnapshot(preparing: List<Int>, ready: List<Int>): Boolean {
@@ -85,7 +87,7 @@ object CallingState {
             preparingNumberExpiry = next
         }
 
-        for (listener in listeners) {
+        for (listener in listeners.value) {
             try {
                 listener.onSnapshot(preparing, ready, displayLanguage.preparingLabel, displayLanguage.readyLabel)
             } catch (_: Throwable) {
@@ -120,7 +122,7 @@ object CallingState {
     )
 
     fun alertNumber(number: Int) {
-        for (listener in listeners) {
+        for (listener in listeners.value) {
             try {
                 listener.onAlertNumber(number)
             } catch (_: Throwable) {
@@ -130,7 +132,7 @@ object CallingState {
 
     fun updateConnectionCount(count: Int) {
         connectionCount = count
-        for (listener in listeners) {
+        for (listener in listeners.value) {
             try {
                 listener.onConnectionCountChanged(count)
             } catch (_: Throwable) {
@@ -140,7 +142,7 @@ object CallingState {
 
     fun updateLastCloseInfo(info: String?) {
         lastCloseInfo = info
-        for (listener in listeners) {
+        for (listener in listeners.value) {
             try {
                 listener.onConnectionCountChanged(connectionCount)
             } catch (_: Throwable) {

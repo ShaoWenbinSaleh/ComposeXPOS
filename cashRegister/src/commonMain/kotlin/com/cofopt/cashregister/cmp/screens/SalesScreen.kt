@@ -28,6 +28,7 @@ import com.cofopt.cashregister.cmp.components.SelectableOutlinedButton
 import com.cofopt.cashregister.cmp.platform.CashRegisterPlatform
 import com.cofopt.cashregister.cmp.utils.nowMillis
 import com.cofopt.cashregister.cmp.utils.startOfTodayMillis
+import com.cofopt.cashregister.network.storageTimestampMillis
 import com.cofopt.cashregister.utils.LocalLanguage
 import com.cofopt.cashregister.utils.localizedName
 import com.cofopt.cashregister.utils.tr
@@ -56,8 +57,7 @@ fun SalesScreen() {
 
     val filteredOrders = remember(orders, startTime, now) {
         orders.filter {
-            it.createdAtMillis >= startTime &&
-                it.createdAtMillis <= now &&
+            it.storageTimestampMillis() in startTime..now &&
                 it.status == "PAID"
         }
     }

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.cofopt.cashregister.cmp.utils.formatMoney
 import com.cofopt.cashregister.cmp.utils.formatOrderTime
 import com.cofopt.cashregister.network.OrderPayload
+import com.cofopt.cashregister.network.storageTimestampMillis
 import com.cofopt.cashregister.utils.LocalLanguage
 import com.cofopt.cashregister.utils.localizedName
 import com.cofopt.cashregister.utils.localizedValue
@@ -56,7 +57,7 @@ fun OrderDetailDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    "${order.orderId} · ${formatOrderTime(order.createdAtMillis)} · ${
+                    "${order.orderId} · ${formatOrderTime(order.storageTimestampMillis())} · ${
                         if (order.dineIn) tr("Dine In", "堂食", "Hier eten") else tr("Takeaway", "外带", "Meenemen")
                     } · ${order.paymentMethod} · ${order.status}"
                 )

@@ -538,8 +538,10 @@ private fun parseQuery(rawSearch: String): Map<String, String> {
         .mapNotNull { pair ->
             val idx = pair.indexOf('=')
             if (idx < 0) return@mapNotNull null
-            val key = decodeURIComponent(pair.substring(0, idx).trim())
-            val value = decodeURIComponent(pair.substring(idx + 1).trim())
+            val key = runCatching { decodeURIComponent(pair.substring(0, idx).trim()) }
+                .getOrNull() ?: return@mapNotNull null
+            val value = runCatching { decodeURIComponent(pair.substring(idx + 1).trim()) }
+                .getOrNull() ?: return@mapNotNull null
             if (key.isBlank()) null else key to value
         }
         .toMap()

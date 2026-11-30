@@ -39,6 +39,7 @@ import com.cofopt.cashregister.cmp.platform.CashRegisterPlatform
 import com.cofopt.cashregister.cmp.utils.formatMoney
 import com.cofopt.cashregister.cmp.utils.formatOrderTime
 import com.cofopt.cashregister.network.OrderPayload
+import com.cofopt.cashregister.network.storageTimestampMillis
 import com.cofopt.cashregister.utils.tr
 
 @Composable
@@ -196,7 +197,7 @@ private fun KioskOrderCard(order: OrderPayload, selected: Boolean, onClick: () -
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "${order.deviceName.ifBlank { "KIOSK" }} • ${formatOrderTime(order.createdAtMillis)}",
+                    text = "${order.deviceName.ifBlank { "KIOSK" }} • ${formatOrderTime(order.storageTimestampMillis())}",
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFF6A7078),
                     maxLines = 1
