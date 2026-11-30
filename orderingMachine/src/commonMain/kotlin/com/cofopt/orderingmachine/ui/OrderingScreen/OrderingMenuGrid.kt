@@ -101,7 +101,7 @@ private fun MenuCard(
         }
     Card(
         modifier = baseModifier,
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         onClick = { if (!item.soldOut) onOpen(bounds) }) {
@@ -143,7 +143,7 @@ private fun MenuCard(
                     text = if (item.soldOut) "SOLD OUT" else "€${formatEuroAmount(item.price)}",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color(0xFFE53935)
+                    color = MaterialTheme.colorScheme.primary
                 )
             }
         }

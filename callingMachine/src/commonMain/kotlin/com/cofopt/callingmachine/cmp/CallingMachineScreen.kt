@@ -56,8 +56,8 @@ fun CallingMachineScreen(
         Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black),
-            color = Color.Black
+                .background(Color(0xFF102A2A)),
+            color = Color(0xFF102A2A)
         ) {
             Column(
                 modifier = Modifier
@@ -103,13 +103,15 @@ fun CallingMachineScreen(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxSize()
+                            .background(Color(0xFF233C40), RoundedCornerShape(18.dp))
+                            .padding(14.dp)
                     ) {
                         Text(
                             text = preparingLabel,
                             color = Color.White,
-                            fontSize = 42.sp,
+                            fontSize = 40.sp,
                             fontWeight = FontWeight.Medium,
-                            modifier = Modifier.padding(bottom = 10.dp)
+                            modifier = Modifier.padding(bottom = 14.dp)
                         )
                         NumberGrid(
                             numbers = preparing,
@@ -123,17 +125,19 @@ fun CallingMachineScreen(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxSize()
+                            .background(Color(0xFF194B40), RoundedCornerShape(18.dp))
+                            .padding(14.dp)
                     ) {
                         Text(
                             text = readyLabel,
-                            color = Color(0xFFFFD700),
-                            fontSize = 42.sp,
+                            color = Color(0xFFA0F1C9),
+                            fontSize = 40.sp,
                             fontWeight = FontWeight.Medium,
-                            modifier = Modifier.padding(bottom = 10.dp)
+                            modifier = Modifier.padding(bottom = 14.dp)
                         )
                         ReadyGridWithAlertOverlay(
                             numbers = ready,
-                            textColor = Color(0xFFFFD700),
+                            textColor = Color(0xFFA0F1C9),
                             alertOverlayNumber = alertOverlayNumber,
                             alertOverlayNonce = alertOverlayNonce
                         )
@@ -199,7 +203,7 @@ private fun AlertBlinkOverlay(number: Int, modifier: Modifier = Modifier) {
                 .size(200.dp)
                 .border(
                     width = 4.dp,
-                    color = Color(0xFFFFD700).copy(alpha = alpha),
+                    color = Color(0xFFA0F1C9).copy(alpha = alpha),
                     shape = RoundedCornerShape(16.dp)
                 )
                 .padding(8.dp),
@@ -207,7 +211,7 @@ private fun AlertBlinkOverlay(number: Int, modifier: Modifier = Modifier) {
         ) {
             Text(
                 text = number.toString(),
-                color = Color(0xFFFFD700).copy(alpha = alpha),
+                color = Color(0xFFA0F1C9).copy(alpha = alpha),
                 fontSize = 180.sp,
                 fontWeight = FontWeight.Thin,
                 textAlign = TextAlign.Center

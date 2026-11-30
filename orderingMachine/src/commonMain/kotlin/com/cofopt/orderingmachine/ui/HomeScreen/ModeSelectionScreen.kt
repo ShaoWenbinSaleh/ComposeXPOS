@@ -59,7 +59,7 @@ fun ModeSelectionScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color(0xFFEDF5EF))
     ) {
 
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -109,10 +109,10 @@ fun ModeSelectionScreen(
                     ),
                     style = MaterialTheme.typography.displayMedium.copy(
                         fontSize = welcomeFontSize,
-                        color = Color(0xFF1A1A1A),
+                        color = Color(0xFF143D36),
                         fontWeight = FontWeight.Medium
                     ),
-                    color = Color(0xFF1A1A1A),
+                    color = Color(0xFF143D36),
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -132,6 +132,7 @@ fun ModeSelectionScreen(
                                 tr = "Restoranda"
                             ),
                             emoji = "🍽️",
+                            emphasized = true,
                             compact = true,
                             modifier = Modifier.fillMaxWidth().height(modeCardHeight),
                             onClick = { onSelect(true) }
@@ -167,6 +168,7 @@ fun ModeSelectionScreen(
                                 tr = "Restoranda"
                             ),
                             emoji = "🍽️",
+                            emphasized = true,
                             compact = false,
                             modifier = Modifier.weight(1f).height(modeCardHeight),
                             onClick = { onSelect(true) }
@@ -198,11 +200,11 @@ fun ModeSelectionScreen(
                         tr = "Lütfen dil seçin"
                     ),
                     style = MaterialTheme.typography.headlineMedium.copy(
-                        color = Color(0xFF1A1A1A),
+                        color = Color(0xFF143D36),
                         fontWeight = FontWeight.Medium,
                         fontSize = if (isCompact) 24.sp else 32.sp
                     ),
-                    color = Color(0xFF1A1A1A),
+                    color = Color(0xFF143D36),
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -323,6 +325,7 @@ private fun ModeOptionCard(
     title: String,
     emoji: String,
     compact: Boolean,
+    emphasized: Boolean = false,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
@@ -330,7 +333,7 @@ private fun ModeOptionCard(
     
     Card(
         modifier = modifier
-            .clip(RoundedCornerShape(36.dp))
+            .clip(RoundedCornerShape(18.dp))
             .clickable {
                 val currentTime = currentTimeMillis()
                 if (currentTime - lastClickTime >= 1000) { // 1 second debounce
@@ -338,9 +341,9 @@ private fun ModeOptionCard(
                     onClick()
                 }
             },
-        shape = RoundedCornerShape(36.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.95f)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 12.dp)
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = if (emphasized) Color(0xFF174C43) else Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Column(
             modifier = Modifier
@@ -354,7 +357,7 @@ private fun ModeOptionCard(
                 modifier = Modifier
                     .size(if (compact) 72.dp else 96.dp)
                     .clip(RoundedCornerShape(32.dp))
-                    .background(BrandGreen.copy(alpha = 0.12f))
+                    .background(if (emphasized) Color(0xFFE3F0E8) else Color(0xFFF0EADF))
             ) {
                 EmojiVisual(
                     emoji = emoji,
@@ -376,7 +379,7 @@ private fun ModeOptionCard(
                     style = MaterialTheme.typography.headlineMedium.copy(
                         fontSize = if (compact) 20.sp else 24.sp
                     ),
-                    color = Color(0xFF1A1A1A),
+                    color = if (emphasized) Color.White else Color(0xFF143D36),
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     maxLines = 2
@@ -396,8 +399,8 @@ private fun LanguageOption(
 ) {
     var lastClickTime by remember { mutableStateOf(0L) }
     
-    val borderColor = if (selected) BrandGreen else Color(0xFFD8D8D8)
-    val backgroundColor = if (selected) BrandGreen.copy(alpha = 0.08f) else Color(0xFFF7F7F7)
+    val borderColor = if (selected) BrandGreen else Color(0xFFC3D5CD)
+    val backgroundColor = if (selected) BrandGreen.copy(alpha = 0.08f) else Color(0xFFFFFFFF)
 
     Card(
         onClick = {
@@ -440,4 +443,4 @@ private fun languageEmoji(language: Language): String {
     }
 }
 
-private val BrandGreen = Color(0xFF017133)
+private val BrandGreen = Color(0xFF17695C)

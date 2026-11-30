@@ -269,13 +269,13 @@ fun CheckoutScreen() {
     val total = cartItems.sumOf { (d, _) -> d.effectivePrice() }
 
     val categoryPalette = listOf(
-        Color(0xFF4CAF50),
-        Color(0xFF7E57C2),
-        Color(0xFFE53935),
-        Color(0xFFFBC02D),
-        Color(0xFF1E88E5),
-        Color(0xFF00ACC1),
-        Color(0xFF8E24AA)
+        Color(0xFF296953),
+        Color(0xFF69516D),
+        Color(0xFF984C3C),
+        Color(0xFF835B17),
+        Color(0xFF346880),
+        Color(0xFF236E70),
+        Color(0xFF745263)
     )
     val categories = remember(dishes) { dishes.map { it.category }.distinct() }
     var selectedCategory by remember { mutableStateOf<String?>(null) }
@@ -297,7 +297,7 @@ fun CheckoutScreen() {
                 modifier = Modifier
                     .width(170.dp)
                     .fillMaxHeight(),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF0F1114)),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF193F3B)),
                 elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Column(
@@ -385,38 +385,38 @@ fun CheckoutScreen() {
                                     .height(120.dp)
                                     .clickable { customizingDishId = dish.id },
                                 shape = RoundedCornerShape(10.dp),
-                                colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.9f)),
-                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                                colors = CardDefaults.cardColors(containerColor = color.copy(alpha = 0.09f)),
+                                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
                             ) {
                                 Column(
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .padding(4.dp),
+                                        .padding(horizontal = 8.dp, vertical = 6.dp),
                                     verticalArrangement = Arrangement.SpaceBetween
                                 ) {
                                     Text(
                                         text = tr(dish.nameEn, dish.nameZh, dish.nameNl),
-                                        color = Color.White,
+                                        color = Color(0xFF193C36),
                                         fontWeight = FontWeight.SemiBold,
-                                        fontSize = 15.sp,
+                                        fontSize = 17.sp,
                                         maxLines = 2,
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f)
                                     )
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceAround
+                                        horizontalArrangement = Arrangement.SpaceBetween
                                     ) {
                                         Text(
                                             text = dish.id,
-                                            color = Color.White,
+                                            color = Color(0xFF193C36),
                                             fontWeight = FontWeight.Bold,
                                             fontSize = 14.sp
                                         )
                                         if (dish.soldOut) {
                                             Text(
                                                 text = tr("SOLD OUT", "售罄", "UITVERKOCHT", ja = "売り切れ", tr = "TÜKENDİ"),
-                                                color = Color.Red,
+                                                color = Color(0xFF9D2637),
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 12.sp,
                                                 modifier = Modifier.padding(start = 6.dp)
@@ -424,7 +424,7 @@ fun CheckoutScreen() {
                                         } else {
                                             Text(
                                                 text = "€ ${formatMoney(dish.effectivePrice())}",
-                                                color = Color.White,
+                                                color = Color(0xFF193C36),
                                                 fontWeight = FontWeight.Bold,
                                                 fontSize = 14.sp
                                             )
@@ -432,7 +432,7 @@ fun CheckoutScreen() {
                                         OutlinedButton(
                                             onClick = { editingDishId = dish.id },
                                             modifier = Modifier.height(40.dp),
-                                            colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
+                                            colors = ButtonDefaults.outlinedButtonColors(contentColor = color)
                                         ) {
                                             Text(tr("Edit", "编辑", "Bewerken", ja = "編集", tr = "Düzenle"))
                                         }
@@ -747,7 +747,7 @@ fun CheckoutScreen() {
                                         .fillMaxWidth()
                                         .padding(bottom = 8.dp),
                                     colors = CardDefaults.cardColors(
-                                        containerColor = if (selected) Color(0xFF1E88E5) else MaterialTheme.colorScheme.surface
+                                        containerColor = if (selected) Color(0xFF346880) else MaterialTheme.colorScheme.surface
                                     )
                                 ) {
                                     Column(modifier = Modifier.padding(10.dp)) {
@@ -798,7 +798,7 @@ fun CheckoutScreen() {
                                                     Button(
                                                         onClick = { updateSelection(step.key, value) },
                                                         colors = ButtonDefaults.buttonColors(
-                                                            containerColor = if (selections[step.key] == value) Color(0xFF1E88E5) else Color.Gray
+                                                            containerColor = if (selections[step.key] == value) Color(0xFF346880) else Color.Gray
                                                         ),
                                                         modifier = Modifier
                                                             .fillMaxWidth()
@@ -818,7 +818,7 @@ fun CheckoutScreen() {
                                                     Button(
                                                         onClick = { updateSelection(step.key, value) },
                                                         colors = ButtonDefaults.buttonColors(
-                                                            containerColor = if (selections[step.key] == value) Color(0xFF1E88E5) else Color.Gray
+                                                            containerColor = if (selections[step.key] == value) Color(0xFF346880) else Color.Gray
                                                         ),
                                                         modifier = Modifier
                                                             .fillMaxWidth()
@@ -838,7 +838,7 @@ fun CheckoutScreen() {
                                                     Button(
                                                         onClick = { updateSelection(step.key, value) },
                                                         colors = ButtonDefaults.buttonColors(
-                                                            containerColor = if (selections[step.key] == value) Color(0xFF1E88E5) else Color.Gray
+                                                            containerColor = if (selections[step.key] == value) Color(0xFF346880) else Color.Gray
                                                         ),
                                                         modifier = Modifier
                                                             .fillMaxWidth()

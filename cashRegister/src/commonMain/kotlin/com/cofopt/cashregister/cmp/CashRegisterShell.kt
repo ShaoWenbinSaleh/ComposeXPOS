@@ -110,25 +110,24 @@ fun CashRegisterShell(
     badges: CashRegisterBadgeState,
     content: @Composable (CashRegisterDestination) -> Unit
 ) {
-    val sidebarBg = Color(0xFF0F1114)
-    val accentRed = Color(0xFFE53935)
-    val accentGreen = Color(0xFF22B573)
-    val accentBlue = Color(0xFF1E88E5)
+    val sidebarBg = Color(0xFF123C3A)
+    val accentGreen = Color(0xFF24775C)
+    val primaryAccent = Color(0xFF17695C)
     val accentYellow = Color(0xFFFBC02D)
-    val canvasBlue = Color(0xFFEFF3FF)
+    val canvasColor = Color(0xFFF0F5F3)
 
     val colorScheme = lightColorScheme(
-        primary = accentBlue,
+        primary = primaryAccent,
         onPrimary = Color.White,
         secondary = accentGreen,
         onSecondary = Color.White,
         tertiary = accentYellow,
         onTertiary = sidebarBg,
-        background = canvasBlue,
-        onBackground = Color(0xFF0F1114),
+        background = canvasColor,
+        onBackground = Color(0xFF123C3A),
         surface = Color.White,
-        onSurface = Color(0xFF0F1114),
-        error = accentRed,
+        onSurface = Color(0xFF123C3A),
+        error = Color(0xFFAD303D),
         onError = Color.White
     )
 
@@ -143,7 +142,7 @@ fun CashRegisterShell(
                 TopAppBar(
                     colors = TopAppBarDefaults.topAppBarColors(
                         containerColor = Color.White,
-                        titleContentColor = Color(0xFF0F1114)
+                        titleContentColor = Color(0xFF123C3A)
                     ),
                     title = {
                         Row(
@@ -162,7 +161,7 @@ fun CashRegisterShell(
                                             modifier = Modifier
                                                 .size(28.dp)
                                                 .background(
-                                                    if (option.selected) Color(0xFF1E88E5).copy(alpha = 0.12f) else Color.Transparent,
+                                                    if (option.selected) Color(0xFF17695C).copy(alpha = 0.12f) else Color.Transparent,
                                                     CircleShape
                                                 ),
                                             contentAlignment = Alignment.Center
@@ -172,7 +171,7 @@ fun CashRegisterShell(
                                                 contentDescription = option.code,
                                                 modifier = Modifier.size(20.dp),
                                                 fallbackFontSize = 20.sp,
-                                                fallbackColor = if (option.selected) Color(0xFF1E88E5) else Color(0xFF121417)
+                                                fallbackColor = if (option.selected) Color(0xFF17695C) else Color(0xFF121417)
                                             )
                                         }
                                     }
@@ -183,7 +182,7 @@ fun CashRegisterShell(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                val networkColor = if (topBarState.isConnected) Color(0xFF22B573) else Color(0xFFE53935)
+                                val networkColor = if (topBarState.isConnected) Color(0xFF24775C) else Color(0xFFE53935)
                                 Box(
                                     modifier = Modifier
                                         .size(10.dp)
@@ -223,7 +222,7 @@ fun CashRegisterShell(
                             selected = selectedDestination == CashRegisterDestination.CHECKOUT,
                             onClick = { onDestinationSelected(CashRegisterDestination.CHECKOUT) },
                             accentYellow = accentYellow,
-                            accentRed = accentRed
+                            primaryAccent = primaryAccent
                         )
                         CashRegisterNavItem(
                             label = navLabels.menu,
@@ -231,7 +230,7 @@ fun CashRegisterShell(
                             selected = selectedDestination == CashRegisterDestination.MENU,
                             onClick = { onDestinationSelected(CashRegisterDestination.MENU) },
                             accentYellow = accentYellow,
-                            accentRed = accentRed
+                            primaryAccent = primaryAccent
                         )
                         CashRegisterNavItem(
                             label = navLabels.kiosk,
@@ -240,7 +239,7 @@ fun CashRegisterShell(
                             onClick = { onDestinationSelected(CashRegisterDestination.KIOSK) },
                             badgeCount = badges.kioskOrders,
                             accentYellow = accentYellow,
-                            accentRed = accentRed
+                            primaryAccent = primaryAccent
                         )
                         CashRegisterNavItem(
                             label = navLabels.history,
@@ -248,7 +247,7 @@ fun CashRegisterShell(
                             selected = selectedDestination == CashRegisterDestination.HISTORY,
                             onClick = { onDestinationSelected(CashRegisterDestination.HISTORY) },
                             accentYellow = accentYellow,
-                            accentRed = accentRed
+                            primaryAccent = primaryAccent
                         )
                         CashRegisterNavItem(
                             label = navLabels.calling,
@@ -257,7 +256,7 @@ fun CashRegisterShell(
                             onClick = { onDestinationSelected(CashRegisterDestination.CALLING) },
                             badgeCount = badges.callingOrders,
                             accentYellow = accentYellow,
-                            accentRed = accentRed
+                            primaryAccent = primaryAccent
                         )
                         CashRegisterNavItem(
                             label = navLabels.sales,
@@ -265,7 +264,7 @@ fun CashRegisterShell(
                             selected = selectedDestination == CashRegisterDestination.SALES,
                             onClick = { onDestinationSelected(CashRegisterDestination.SALES) },
                             accentYellow = accentYellow,
-                            accentRed = accentRed
+                            primaryAccent = primaryAccent
                         )
                         CashRegisterNavItem(
                             label = navLabels.settings,
@@ -273,7 +272,7 @@ fun CashRegisterShell(
                             selected = selectedDestination == CashRegisterDestination.SETTINGS,
                             onClick = { onDestinationSelected(CashRegisterDestination.SETTINGS) },
                             accentYellow = accentYellow,
-                            accentRed = accentRed
+                            primaryAccent = primaryAccent
                         )
                     }
 
@@ -327,7 +326,7 @@ private fun CashRegisterNavItem(
     selected: Boolean,
     onClick: () -> Unit,
     accentYellow: Color,
-    accentRed: Color,
+    primaryAccent: Color,
     badgeCount: Int = 0
 ) {
     NavigationRailItem(
@@ -337,7 +336,7 @@ private fun CashRegisterNavItem(
                 selected = selected,
                 badgeCount = badgeCount,
                 activeColor = accentYellow,
-                inactiveColor = Color(0xFF8F9BB3)
+                inactiveColor = Color(0xFFB6CDC7)
             )
         },
         label = { Text(label) },
@@ -346,9 +345,9 @@ private fun CashRegisterNavItem(
         colors = NavigationRailItemDefaults.colors(
             selectedIconColor = accentYellow,
             selectedTextColor = Color.White,
-            indicatorColor = accentRed,
-            unselectedIconColor = Color(0xFF8F9BB3),
-            unselectedTextColor = Color(0xFF8F9BB3)
+            indicatorColor = primaryAccent,
+            unselectedIconColor = Color(0xFFB6CDC7),
+            unselectedTextColor = Color(0xFFB6CDC7)
         )
     )
 }

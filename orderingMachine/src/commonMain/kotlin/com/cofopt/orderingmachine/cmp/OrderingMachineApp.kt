@@ -135,7 +135,17 @@ fun OrderingMachineApp() {
 
     val typography = rememberOrderingMachineTypography()
 
-    MaterialTheme(typography = typography) {
+    MaterialTheme(
+        typography = typography,
+        colorScheme = androidx.compose.material3.lightColorScheme(
+            primary = androidx.compose.ui.graphics.Color(0xFF17695C),
+            primaryContainer = androidx.compose.ui.graphics.Color(0xFFC9EADF),
+            onPrimaryContainer = androidx.compose.ui.graphics.Color(0xFF113D36),
+            surface = androidx.compose.ui.graphics.Color.White,
+            background = androidx.compose.ui.graphics.Color(0xFFF0F5F3),
+            surfaceVariant = androidx.compose.ui.graphics.Color(0xFFE5EFEB),
+        )
+    ) {
         Surface(modifier = Modifier.fillMaxSize()) {
             when (currentScreen) {
                 Screen.MODE_SELECTION -> {
