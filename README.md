@@ -20,6 +20,24 @@ ComposeXPOS is a restaurant point-of-sale (POS) system built with Kotlin Multipl
 > [!IMPORTANT]
 > This repository ships in open-source safe mode. Payment and printing are mock integrations, card payment is disabled by default, and all bundled shared keys are placeholders. Replace the adapters, secrets, and transport security before a production deployment.
 
+## 📸 Web app screenshots
+
+| 🛒 Self-service kiosk | 🧾 Cash register |
+| --- | --- |
+| [![Ordering kiosk with dine-in, takeaway, and language choices](docs/screenshots/orderingMachine.png)](docs/screenshots/orderingMachine.png) | [![Cashier workstation with menu categories, dish prices, and cart](docs/screenshots/cashRegister.png)](docs/screenshots/cashRegister.png) |
+
+**📺 Pickup display** · The board below is waiting for a cashier connection.
+
+![Pickup board with Preparing and Ready columns](docs/screenshots/callingMachine.png)
+
+## 🍽️ From order to pickup
+
+```mermaid
+flowchart LR
+    K["🛒 Customer orders at kiosk"] -->|Order over LAN| R["🧾 Register assigns pickup number"]
+    R -->|Queue update| B["📺 Board shows Preparing or Ready"]
+```
+
 ## Live Preview
 
 - Home: [https://composexpos.site/](https://composexpos.site/)

@@ -1,3 +1,3 @@
 package com.cofopt.cashregister.cmp.platform
 
-actual fun preferSystemFontsOnWeb(): Boolean = true
+actual fun useWebCjkFont(): Boolean = true

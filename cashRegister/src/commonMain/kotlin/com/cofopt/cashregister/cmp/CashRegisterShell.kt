@@ -45,7 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.cofopt.cashregister.cmp.components.EmojiVisual
-import com.cofopt.cashregister.cmp.platform.preferSystemFontsOnWeb
+import com.cofopt.cashregister.cmp.platform.useWebCjkFont
 import composexpos.cashregister.generated.resources.noto_color_emoji
 import composexpos.cashregister.generated.resources.noto_colrv1_emojicompat
 import composexpos.cashregister.generated.resources.Res
@@ -286,14 +286,17 @@ fun CashRegisterShell(
 
 @Composable
 private fun rememberCashRegisterTypography(): Typography {
-    val preferSystem = preferSystemFontsOnWeb()
+    if (useWebCjkFont()) {
+        val family = FontFamily(Font(Res.font.noto_sans_sc_regular))
+        return remember(family) { Typography().withFontFamily(family) }
+    }
     val appFontFamily = FontFamily(
         Font(Res.font.noto_sans_sc_regular),
         Font(Res.font.noto_color_emoji),
         Font(Res.font.noto_colrv1_emojicompat)
     )
-    return remember(preferSystem, appFontFamily) {
-        if (preferSystem) Typography() else Typography().withFontFamily(appFontFamily)
+    return remember(appFontFamily) {
+        Typography().withFontFamily(appFontFamily)
     }
 }
 

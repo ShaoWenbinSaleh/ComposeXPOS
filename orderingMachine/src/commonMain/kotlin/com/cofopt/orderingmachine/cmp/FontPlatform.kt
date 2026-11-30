@@ -1,3 +1,3 @@
 package com.cofopt.orderingmachine.cmp
 
-expect fun preferSystemFontsOnWeb(): Boolean
+expect fun useWebCjkFont(): Boolean

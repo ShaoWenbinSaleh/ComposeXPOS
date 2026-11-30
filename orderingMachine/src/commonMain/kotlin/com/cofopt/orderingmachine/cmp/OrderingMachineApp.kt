@@ -436,15 +436,18 @@ private fun WebPaymentFlowScreen(
 
 @Composable
 private fun rememberOrderingMachineTypography(): Typography {
-    val preferSystem = preferSystemFontsOnWeb()
+    if (useWebCjkFont()) {
+        val family = FontFamily(Font(Res.font.noto_sans_sc_regular))
+        return remember(family) { Typography().withFontFamily(family) }
+    }
     val appFontFamily = FontFamily(
         Font(Res.font.source_han_sans_regular),
         Font(Res.font.noto_sans_sc_regular),
         Font(Res.font.noto_color_emoji),
         Font(Res.font.noto_colrv1_emojicompat)
     )
-    return remember(preferSystem, appFontFamily) {
-        if (preferSystem) Typography() else Typography().withFontFamily(appFontFamily)
+    return remember(appFontFamily) {
+        Typography().withFontFamily(appFontFamily)
     }
 }
 
