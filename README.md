@@ -13,7 +13,9 @@ Self-service ordering kiosk · Cash register · Pickup number display
 
 ComposeXPOS is a restaurant point-of-sale (POS) system built with Kotlin Multiplatform and Compose Multiplatform. Customers order at a kiosk, staff manage orders at the cash register, and a pickup screen shows which numbers are ready. The three apps communicate over the restaurant’s local network.
 
-[Try the ordering kiosk](https://composexpos.site/orderingMachine/) · [Explore the cash register](https://composexpos.site/cashRegister/) · [Build from source](#quick-start)
+**Run in your browser:** [https://composexpos.site/](https://composexpos.site/)
+
+[Download Android APKs](https://github.com/ShaoWenbinSaleh/ComposeXPOS/releases/latest) · [Try the ordering kiosk](https://composexpos.site/orderingMachine/) · [Explore the cash register](https://composexpos.site/cashRegister/) · [Build from source](#quick-start)
 
 > [!IMPORTANT]
 > This repository ships in open-source safe mode. Payment and printing are mock integrations, card payment is disabled by default, and all bundled shared keys are placeholders. Replace the adapters, secrets, and transport security before a production deployment.
