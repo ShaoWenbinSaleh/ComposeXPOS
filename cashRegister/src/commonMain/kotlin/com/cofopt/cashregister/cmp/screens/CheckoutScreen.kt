@@ -463,7 +463,7 @@ fun CheckoutScreen() {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Cart",
+                            text = tr("Cart", "购物车", "Winkelwagen", ja = "カート", tr = "Sepet"),
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold
                         )
@@ -477,7 +477,7 @@ fun CheckoutScreen() {
 
                     if (cartItems.isEmpty()) {
                         Text(
-                            text = "Empty",
+                            text = tr("Empty", "购物车为空", "Leeg", ja = "カートは空です", tr = "Sepet boş"),
                             style = MaterialTheme.typography.titleMedium,
                             color = Color(0xFF6A7078)
                         )
