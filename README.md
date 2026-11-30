@@ -28,6 +28,7 @@ The static preview demonstrates the user interfaces. Browser security policies a
 
 ## Table of Contents
 
+- [Follow a Sample Order](#follow-a-sample-order)
 - [Overview](#overview)
 - [Features](#features)
 - [Use Cases](#use-cases)
@@ -51,6 +52,27 @@ The static preview demonstrates the user interfaces. Browser security policies a
 - [GitHub Pages Deployment](#github-pages-deployment)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
+- [License](#license)
+
+## Follow a Sample Order
+
+The three apps share a pickup number. In a connected store, a customer can use it to follow an order from the kiosk to the pickup counter.
+
+| At the kiosk | At the register | At the pickup display |
+| --- | --- | --- |
+| The customer chooses dishes and selects counter payment. The kiosk sends the order to the register. | The register accepts the order and assigns a call number. Staff use that number to mark the order ready for pickup. | The board shows the number under **Preparing**, then under **Ready** when the register publishes the update. |
+
+The photos below come from the kiosk's bundled menu artwork.
+
+<p>
+  <img src="orderingMachine/src/commonMain/composeResources/drawable/menu_1.jpg" width="180" alt="Burger with lettuce on a sesame bun">
+  <img src="orderingMachine/src/commonMain/composeResources/drawable/menu_22.jpg" width="180" alt="Breaded nuggets with a dipping sauce">
+  <img src="orderingMachine/src/commonMain/composeResources/drawable/menu_35.jpg" width="180" alt="Iced drink served with lemon">
+</p>
+
+To explore the customer experience, open the ordering kiosk in the [live preview](#live-preview) and build a basket. To see the same order reach the register and pickup board, use the [connection guide](#connection-and-deployment-guide) to connect the three apps on a store LAN.
+
+If the kiosk loses its connection during checkout, use the register's order history to check whether the order arrived. A pending submission keeps its original identity. When the kiosk retries, the register can acknowledge an order it already accepted with the same call number.
 
 ## Overview
 
@@ -527,3 +549,7 @@ Recommended checks before submitting:
 ```
 
 Never commit real certificates, shared keys, merchant identifiers, payment credentials, or production endpoints.
+
+## License
+
+ComposeXPOS is distributed under the [MIT License](LICENSE).
