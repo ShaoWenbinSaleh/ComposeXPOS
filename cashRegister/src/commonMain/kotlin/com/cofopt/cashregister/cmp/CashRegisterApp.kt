@@ -26,7 +26,7 @@ import com.cofopt.cashregister.utils.tr
 import kotlinx.coroutines.delay
 
 @Composable
-fun CashRegisterApp() {
+fun CashRegisterApp(browserRegister: Boolean = false) {
     var language by remember { mutableStateOf(Language.default) }
     var selectedDestination by remember { mutableStateOf(CashRegisterDestination.CHECKOUT) }
     var showDebug by remember { mutableStateOf(false) }
@@ -62,10 +62,10 @@ fun CashRegisterApp() {
             },
             topBarState = CashRegisterTopBarState(
                 languageTitle = tr(language, "Language", "系统语言", "Taal", ja = "言語", tr = "Dil"),
-                transportLabel = tr(language, "Offline", "离线", "Offline", ja = "オフライン", tr = "Çevrimdışı"),
-                ipText = "-",
+                transportLabel = if (browserRegister) tr(language, "Browser register", "浏览器收银台", "Browserkassa", ja = "ブラウザレジ", tr = "Tarayıcı kasası") else tr(language, "Offline", "离线", "Offline", ja = "オフライン", tr = "Çevrimdışı"),
+                ipText = if (browserRegister) "" else "-",
                 clockText = clockText,
-                isConnected = false,
+                isConnected = browserRegister,
                 transport = CashRegisterTransport.OFFLINE
             ),
             navLabels = CashRegisterNavLabels(

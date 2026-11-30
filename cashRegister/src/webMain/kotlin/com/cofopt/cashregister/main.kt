@@ -7,6 +7,6 @@ import com.cofopt.cashregister.cmp.CashRegisterApp
 @OptIn(ExperimentalComposeUiApi::class)
 fun main() {
     ComposeViewport {
-        CashRegisterApp()
+        CashRegisterApp(browserRegister = true)
     }
 }

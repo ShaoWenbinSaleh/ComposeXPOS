@@ -10,6 +10,8 @@ import org.w3c.fetch.RequestInit
 import org.w3c.fetch.Response
 import kotlin.js.JsAny
 
+private external fun requestBrowserRegister(method: String, path: String, body: String?, timeout: Int): kotlin.js.Promise<org.w3c.fetch.Response>
+
 private external class AbortController : JsAny {
     val signal: JsAny
     fun abort()
@@ -74,7 +76,11 @@ actual object CashRegisterNetworkTransport {
                 signal = controller.signal,
             )
 
-            val response: Response = window.fetch(url, init).await()
+            val response: Response = if (url.startsWith("http://browser-register.invalid:8080/")) {
+                requestBrowserRegister(method, url.removePrefix("http://browser-register.invalid:8080"), requestBody, totalTimeoutMillis).await()
+            } else {
+                window.fetch(url, init).await()
+            }
             val body: String = try {
                 response.text().await<String>()
             } catch (cancelled: CancellationException) {

@@ -190,7 +190,7 @@ fun CashRegisterShell(
                                         .background(networkColor, CircleShape)
                                 )
                                 Text(
-                                    "${topBarState.transportLabel}  IP: ${topBarState.ipText}",
+                                    if (topBarState.ipText.isEmpty()) topBarState.transportLabel else "${topBarState.transportLabel}  IP: ${topBarState.ipText}",
                                     fontSize = 14.sp,
                                     color = Color(0xFF121417)
                                 )

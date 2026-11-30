@@ -1,6 +1,8 @@
 package com.cofopt.orderingmachine.network
 
 expect object OrderingPlatformPrefs {
+    val defaultRegisterHost: String?
+
     fun getString(context: OrderingPlatformContext, prefsName: String, key: String, defaultValue: String): String
 
     fun getInt(context: OrderingPlatformContext, prefsName: String, key: String, defaultValue: Int): Int

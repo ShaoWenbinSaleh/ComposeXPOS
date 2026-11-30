@@ -3,6 +3,8 @@ package com.cofopt.orderingmachine.network
 import kotlinx.browser.window
 
 actual object OrderingPlatformPrefs {
+    actual val defaultRegisterHost: String? = "browser-register.invalid"
+
     private fun instanceId(): String {
         val path = window.location.pathname.trim('/')
         return path.substringBefore('/').ifBlank { "root" }
@@ -10,14 +12,6 @@ actual object OrderingPlatformPrefs {
 
     private fun storageKey(prefsName: String, key: String): String {
         return "ordering.${instanceId()}.$prefsName.$key"
-    }
-
-    private fun defaultCashRegisterPortByInstance(defaultValue: Int): Int {
-        return when (instanceId()) {
-            "orderingMachine" -> 8080
-            "orderingMachine-1" -> 8081
-            else -> defaultValue
-        }
     }
 
     actual fun getString(
@@ -40,9 +34,6 @@ actual object OrderingPlatformPrefs {
     ): Int {
         val configured = getString(context, prefsName, key, "").toIntOrNull()
         if (configured != null) return configured
-        if (prefsName == "cash_register_config" && key == "port") {
-            return defaultCashRegisterPortByInstance(defaultValue)
-        }
         return defaultValue
     }
 

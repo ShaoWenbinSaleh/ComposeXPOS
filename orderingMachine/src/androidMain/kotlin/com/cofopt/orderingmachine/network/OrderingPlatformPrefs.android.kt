@@ -3,6 +3,8 @@ package com.cofopt.orderingmachine.network
 import android.content.Context
 
 actual object OrderingPlatformPrefs {
+    actual val defaultRegisterHost: String? = null
+
     private fun prefs(context: OrderingPlatformContext, prefsName: String) =
         context.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
 

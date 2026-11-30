@@ -3,6 +3,8 @@ package com.cofopt.orderingmachine.network
 import platform.Foundation.NSUserDefaults
 
 actual object OrderingPlatformPrefs {
+    actual val defaultRegisterHost: String? = null
+
     private val defaults: NSUserDefaults
         get() = NSUserDefaults.standardUserDefaults
 

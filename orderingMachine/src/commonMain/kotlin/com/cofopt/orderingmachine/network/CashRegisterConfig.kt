@@ -61,7 +61,9 @@ object CashRegisterConfig {
             LEGACY_KEY_HOST,
             "",
         )
-        if (legacyHost.isBlank()) return null
+        if (legacyHost.isBlank()) {
+            return OrderingPlatformPrefs.defaultRegisterHost?.let { CashRegisterConfigSnapshot(it, 8080) }
+        }
         val legacyPort = OrderingPlatformPrefs.getInt(
             context,
             PREFS_NAME,

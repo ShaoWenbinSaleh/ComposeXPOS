@@ -53,7 +53,9 @@ flowchart LR
 - CashRegister: [https://composexpos.site/cashRegister/](https://composexpos.site/cashRegister/)
 - CallingMachine: [https://composexpos.site/callingMachine/](https://composexpos.site/callingMachine/)
 
-The static preview demonstrates the user interfaces. Browser security policies and the absence of a public LAN gateway mean that every device-to-device networking feature cannot be exercised directly from GitHub Pages.
+**Try two kiosks with one register.** Open CashRegister and both OrderingMachine links above in separate tabs in the same browser profile. Leave the register open, place a counter-payment order at each kiosk, and open **Kiosk** in the register to see both orders. Each kiosk receives its own pickup number. If a kiosk already has a saved LAN endpoint, select `browser-register.invalid` and port `8080` in its system settings to use the browser register.
+
+The browser connection uses same-origin messaging and browser storage. Separate devices and browser profiles require a LAN register. Browser security policies and the absence of a public LAN gateway mean that every device-to-device networking feature cannot be exercised directly from GitHub Pages.
 
 ## Table of Contents
 

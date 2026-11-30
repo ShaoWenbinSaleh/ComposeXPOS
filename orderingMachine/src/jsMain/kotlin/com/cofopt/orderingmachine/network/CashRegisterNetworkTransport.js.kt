@@ -6,6 +6,8 @@ import kotlinx.coroutines.await
 import org.w3c.fetch.Headers
 import org.w3c.fetch.RequestInit
 
+private external fun requestBrowserRegister(method: String, path: String, body: String?, timeout: Int): kotlin.js.Promise<org.w3c.fetch.Response>
+
 private external class AbortController {
     val signal: dynamic
     fun abort()
@@ -62,7 +64,11 @@ actual object CashRegisterNetworkTransport {
             )
             init.asDynamic().signal = controller.signal
 
-            val response = window.fetch(url, init).await()
+            val response = if (url.startsWith("http://browser-register.invalid:8080/")) {
+                requestBrowserRegister(method, url.removePrefix("http://browser-register.invalid:8080"), requestBody, totalTimeoutMillis).await()
+            } else {
+                window.fetch(url, init).await()
+            }
             val body = try {
                 response.text().await()
             } catch (cancelled: CancellationException) {

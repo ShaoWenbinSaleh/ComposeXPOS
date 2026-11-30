@@ -1,5 +1,6 @@
 package com.cofopt.cashregister.menu
 
+@kotlinx.serialization.Serializable
 data class DishState(
     val id: String,
     val category: String,
