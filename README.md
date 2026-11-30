@@ -26,6 +26,13 @@ ComposeXPOS is a restaurant point-of-sale (POS) system built with Kotlin Multipl
 | --- | --- |
 | [![Ordering kiosk with dine-in, takeaway, and language choices](docs/screenshots/orderingMachine.png)](docs/screenshots/orderingMachine.png) | [![Cashier workstation with menu categories, dish prices, and cart](docs/screenshots/cashRegister.png)](docs/screenshots/cashRegister.png) |
 
+<details>
+<summary>🌏 View the ordering menu in Simplified Chinese</summary>
+
+![Chinese kiosk menu showing burger categories, dish photos, prices, and the basket](docs/screenshots/kiosk-chinese-menu.png)
+
+</details>
+
 **📺 Pickup display** · The board below is waiting for a cashier connection.
 
 ![Pickup board with Preparing and Ready columns](docs/screenshots/callingMachine.png)
