@@ -78,7 +78,8 @@ jobs:
           <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>ComposeXPOS Web Preview</title>
+            <title>ComposeXPOS Restaurant POS Demo | Ordering Kiosk, Register and Pickup Display</title>
+            <meta name="description" content="Explore the open-source ComposeXPOS restaurant point-of-sale system. Try the self-service ordering kiosk, cashier interface, and pickup number display in your browser.">
             <style>
               body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 40px; }
               h1 { margin-bottom: 12px; }
@@ -86,7 +87,8 @@ jobs:
             </style>
           </head>
           <body>
-            <h1>ComposeXPOS Web Preview</h1>
+            <h1>ComposeXPOS restaurant POS demo</h1>
+            <p>Choose a restaurant workstation to explore its interface, or <a href="https://github.com/ShaoWenbinSaleh/ComposeXPOS">get the Kotlin Multiplatform source code</a>.</p>
             <ul>
               <li><a href="./orderingMachine/">OrderingMachine Instance A</a></li>
               <li><a href="./orderingMachine-1/">OrderingMachine Instance B</a></li>

@@ -1,8 +1,8 @@
-# 🍟 ComposeXPOS - Open-Source Compose Multiplatform POS
+# ComposeXPOS — Open-source restaurant POS for Android, iOS, and web
 
 <div align="center">
 
-A LAN-first restaurant POS suite for Android, iOS, and Web.
+Self-service ordering kiosk · Cash register · Pickup number display
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2.21-7F52FF?logo=kotlin&logoColor=white)
 ![Compose Multiplatform](https://img.shields.io/badge/Compose_Multiplatform-1.10.0-4285F4?logo=jetpackcompose&logoColor=white)
@@ -11,7 +11,9 @@ A LAN-first restaurant POS suite for Android, iOS, and Web.
 
 </div>
 
-ComposeXPOS is an open-source restaurant POS system built with Kotlin Multiplatform and Compose Multiplatform. It provides a self-order kiosk, a cashier hub, and a pickup calling display that can cooperate over a store LAN without requiring a cloud broker for the operational path.
+ComposeXPOS is a restaurant point-of-sale (POS) system built with Kotlin Multiplatform and Compose Multiplatform. Customers order at a kiosk, staff manage orders at the cash register, and a pickup screen shows which numbers are ready. The three apps communicate over the restaurant’s local network.
+
+[Try the ordering kiosk](https://composexpos.site/orderingMachine/) · [Explore the cash register](https://composexpos.site/cashRegister/) · [Build from source](#quick-start)
 
 > [!IMPORTANT]
 > This repository ships in open-source safe mode. Payment and printing are mock integrations, card payment is disabled by default, and all bundled shared keys are placeholders. Replace the adapters, secrets, and transport security before a production deployment.
